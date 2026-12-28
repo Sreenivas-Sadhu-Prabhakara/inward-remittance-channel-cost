@@ -1,0 +1,6 @@
+{
+  "name": "inward-remittance-channel-cost",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}

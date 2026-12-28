@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>Inward-remittance channel cost comparator · Open MSME</title>
+  <meta name="description" content="See what a foreign client's payment really lands as over a bank wire, Wise, PayPal or Payoneer, after FX markup, fees and, in India, GST on conversion, then send the client payment instructions. Free, in your browser, for freelancers and exporters in India and the Philippines.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Inward-remittance channel cost comparator · Open MSME">
+  <meta property="og:description" content="Rank payment channels by the money that actually lands, from your own fee figures, and prepare the payment instructions for your client.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">remittance cost</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero noprint">
+      <div class="wrap">
+        <div class="eyebrow">Finance · Exporters &amp; freelancers · India &amp; Philippines</div>
+        <h1>What will your client's payment really land as?</h1>
+        <p class="lede">Compare a bank wire, Wise, PayPal, Payoneer or any other channel by the money that reaches your account after the FX markup, fees and, in India, GST on conversion. Then prepare the payment instructions for your client.</p>
+        <div class="who">
+          <span class="pill">Freelancers &amp; service exporters</span>
+          <span class="pill">Your own fee figures, none built in</span>
+          <span class="pill">Data stays in this browser</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="errors" id="store-msg" role="alert"></div>
+      <nav class="seg tabs noprint" aria-label="Sections">
+        <button type="button" data-tab="pay">1 The payment</button>
+        <button type="button" data-tab="channels">2 Channels</button>
+        <button type="button" data-tab="compare">3 Compare</button>
+        <button type="button" data-tab="ins">4 Instructions</button>
+        <button type="button" data-tab="help">How it works</button>
+      </nav>
+      <div id="panel"></div>
+
+      <section class="card prose" id="help" hidden>
+        <h2>How it works</h2>
+        <p>For each channel the tool follows the money from what the client sends to what reaches your account, one deduction at a time, from figures you type. It looks nothing up and has no fee or exchange rate built in. A blank box stops that channel from being ranked: type 0 where there really is none.</p>
+        <ol>
+          <li><strong>Arrives</strong> = amount sent − what intermediary (correspondent) banks take on the way, in the invoice currency.</li>
+          <li><strong>Provider fee</strong> = percentage × what arrives + fixed fee, rounded to the cent.</li>
+          <li><strong>Converted amount</strong> = (arrives − provider fee) × the channel's rate, rounded to the paisa or centavo. The rate is either your mid-market rate less the channel's markup, or the rate the channel actually gave, if you know it.</li>
+          <li>Then the deductions in rupees or pesos: the channel's local fee; in India GST on currency conversion and GST on fees; in the Philippines a fee on an InstaPay or PESONet transfer, if the money comes to you that way.</li>
+          <li><strong>Lands</strong> = converted amount − those deductions. Channels are ranked by this, largest first; equal amounts share a rank.</li>
+          <li><strong>Cost against mid-market</strong> = amount sent × mid-market rate − what lands. It is the whole price of the channel, markup and fees together.</li>
+        </ol>
+        <p>Every deduction is rounded to its minor unit half away from zero, as a statement shows it, and what lands is the exact sum of those lines. Your bank may round differently by a paisa or centavo.</p>
+        <p><strong>GST on currency conversion (India).</strong> If you choose “Rule 32(2)(b) slabs”, the taxable value is worked out on the rupee amount converted: 1% up to ₹1,00,000 (at least ₹250); ₹1,000 + 0.5% of the part above ₹1,00,000 up to ₹10,00,000; ₹5,500 + 0.1% of the part above ₹10,00,000, at most ₹60,000. GST is your GST rate on that value. The rule's text says the percentage is “of the gross amount”; the tool reads it as applying to the part above each threshold, the reading that makes the ₹5,500 step continuous. Banks may instead use rule 32(2)(a) (their rate against the reference rate), so if your bank's advice shows the GST, choose “The amount on my bank's advice” and type it.</p>
+        <p><strong>Checked or DRAFT.</strong> A ranking is marked DRAFT until you tick “checked” on every ranked channel and, in India, on the GST rate, and while the mid-market rate is not from today. Changing any figure after ticking removes that channel's tick.</p>
+
+        <h2>Worked example with made-up numbers</h2>
+        <p>These figures are invented to show the arithmetic. They are not any provider's real fees: do not copy them.</p>
+        <p>An Indian freelancer invoices USD 2,000.00. The mid-market rate is 1 USD = ₹85.00, so the invoice is worth ₹1,70,000.00 at mid-market. GST rate 18%.</p>
+        <ul>
+          <li><strong>Bank wire:</strong> intermediary banks take USD 25.00, so USD 1,975.00 arrives. Markup 1%, rate ₹84.15: converted ₹1,66,196.25. GST on conversion under the slabs: value ₹1,000 + 0.5% × ₹66,196.25 = ₹1,330.98, GST 18% = ₹239.58. Inward fee ₹500.00 and 18% GST on it ₹90.00. Lands <strong>₹1,65,366.67</strong>, a cost of ₹4,633.33 (2.73%).</li>
+          <li><strong>Platform A:</strong> fee 0.5% + USD 4.00 = USD 14.00, no markup: USD 1,986.00 × ₹85.00 = <strong>₹1,68,810.00</strong>.</li>
+          <li><strong>Platform B:</strong> fee 4.4% + USD 0.30 = USD 88.30; markup 3.5%, rate ₹82.025: USD 1,911.70 converts to ₹1,56,807.19. GST 18% on its fee (USD 88.30 × 82.025 = ₹7,242.81) is ₹1,303.71. Lands <strong>₹1,55,503.48</strong>.</li>
+          <li><strong>Platform C:</strong> no fee, markup 2%, rate ₹83.30: <strong>₹1,66,600.00</strong>.</li>
+          <li>Ranking: A, C, the bank wire, B. B lands ₹13,306.52 less than A.</li>
+        </ul>
+
+        <h2>The rules it uses</h2>
+        <div class="tw" tabindex="0" role="region" aria-label="Rules table">
+        <table class="rules">
+          <thead><tr><th scope="col">Rule</th><th scope="col">What the tool does with it</th><th scope="col">Source, date read</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Rule">CGST Rules 2017, rule 32(2)(b)</td><td data-label="Use">The optional slab value for GST on currency conversion (above). A choice per channel, never assumed.</td><td data-label="Source"><a href="https://cbic-gst.gov.in/valuation-rules.html">CBIC valuation rules</a>, <a href="https://gstcouncil.gov.in/sites/default/files/e-version-gst-flyers/Valution_in_GST_new.pdf">GST Council flyer</a>; read 29 Dec 2026</td></tr>
+            <tr><td data-label="Rule">GST rate on financial services, 18%</td><td data-label="Use">Pre-filled, editable, and marked unverified until you tick it: read only in a bank's fee schedule and secondary guides, not in the rate notification.</td><td data-label="Source"><a href="https://www.hdfc.bank.in/nri-banking/money-transfer/others/fund-transfer/fees-and-charges">HDFC Bank fees page</a>, <a href="https://razorpay.com/blog/gst-foreign-exchange-india-guide/">Razorpay guide</a>; read 29 Dec 2026</td></tr>
+            <tr><td data-label="Rule">CGST Rules 2017, rule 89(2)(c)</td><td data-label="Use">A refund on exported services needs the invoices with their BRCs or FIRCs. Each channel shows the FIRC/FIRA status you recorded; anything other than “issued for each payment” is flagged.</td><td data-label="Source"><a href="https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter10/rule89_v1.00.html">CBIC rule 89</a>, <a href="https://cbic-gst.gov.in/pdf/circular-cgst-125.pdf">Circular 125</a>; read 29 Dec 2026</td></tr>
+            <tr><td data-label="Rule">BSP Circular No. 1238 (2026)</td><td data-label="Use">Since 4 July 2026 merchants with monthly gross receipts up to PHP 250,000 should pay no fee on e-payments they receive. A fee you enter on an InstaPay/PESONet leg is flagged if you say you are under that size. From secondary sources: check current rules.</td><td data-label="Source"><a href="https://www.geronimo.law/newsletter/instapay-pesonet-transfer-fee-waivers-bsp-circular-1238">Geronimo law note</a>, <a href="https://www.kaskasanbuddies.com.ph/articles/bsp-circular-1238-payment-transfer-fees">guide (limit)</a>; read 22 Dec 2026</td></tr>
+            <tr><td data-label="Rule">RBI inward purpose codes</td><td data-label="Use">Optional in the instructions. The tool only checks the shape (P and four digits) and does not hold the list.</td><td data-label="Source"><a href="https://www.dbs.com/in/iwov-resources/pdf/banking/remittance/inward-remittance-purpose-code-description-list.pdf">a bank's published list</a>; read 29 Dec 2026</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <h2>What it does not do</h2>
+        <ul>
+          <li>It knows no provider's fees or exchange rates and fetches nothing. Fees change; read them from your own recent statements.</li>
+          <li>It does not tell you whether a payment qualifies as an export of services, whether you will get a GST refund, or whether a channel's FIRC/FIRA or eBRC will be accepted. It shows what you recorded and the rule it comes from.</li>
+          <li>It does not work out the export-realisation deadline or file any export declaration. See <a href="https://sreenivas-sadhu-prabhakara.github.io/export-proceeds-radar-edpms-ebrc/">Export Proceeds Radar</a> for realisation and eBRC tracking, and <a href="https://sreenivas-sadhu-prabhakara.github.io/gst-export-refund-reconciler-6a-rfd/">GST Export Refund Reconciler</a> for the refund itself.</li>
+          <li>Fees the client pays on their side are not counted: the ranking is about what reaches you from the amount they send.</li>
+          <li>It does not count GST you may claim back as input tax credit, platform holding periods, or the days each channel takes.</li>
+          <li>Philippine rules on documents for inward foreign-currency payments were not checked; only the BSP Circular 1238 fee rule is used.</li>
+          <li>The instructions are a message you send yourself. The tool does not send them and does not record whether you did.</li>
+        </ul>
+        <div class="note">Your figures and receiving details are kept only in this browser on this device, readable by anyone who uses this browser profile. Other devices do not see them, and nothing leaves the page. Clearing site data deletes them.</div>
+        <div class="btnrow"><button class="btn ghost danger" id="reset" type="button">Start again (delete everything kept here)</button></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot noprint">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/rules.js"></script>
+  <script src="assets/remit.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
