@@ -21,10 +21,11 @@
         { upTo: null, base: 5500, pct: "0.1", over: 1000000, max: 60000 }
       ],
       note: "A bank may instead value the supply under rule 32(2)(a) (its rate against the RBI reference rate), and must keep its choice for the financial year. Ask your bank which it uses, or type the GST from its advice.",
+      // Notified text read 29 Dec 2026. The 2017 draft and the GST Council flyer say 5,000 for the third tier; the rule says 5,500.
       sources: [
+        "https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter4/rule32_v1.00.html",
         "https://cbic-gst.gov.in/valuation-rules.html",
-        "https://gstcouncil.gov.in/sites/default/files/e-version-gst-flyers/Valution_in_GST_new.pdf",
-        "https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter4/rule32_v1.00.html"
+        "https://gstcouncil.gov.in/sites/default/files/e-version-gst-flyers/Valution_in_GST_new.pdf"
       ],
       read: "2026-12-29"
     },

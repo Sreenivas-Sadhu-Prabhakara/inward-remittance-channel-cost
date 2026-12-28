@@ -31,6 +31,11 @@
     var s = round(mul(a, q(10n ** BigInt(places)))).n, neg = s < 0n, t = (neg ? -s : s).toString().padStart(places + 1, "0");
     return (neg ? "-" : "") + (places ? t.slice(0, -places) + "." + t.slice(-places) : t);
   }
+  /* A rate as it was used: exact up to 8 decimals (at least 2), marked ≈ only if it has more. */
+  function rateText(a) {
+    var s = fix(a, 8);
+    return (cmp(dec(s), a) === 0 ? "" : "≈") + s.replace(/(\.\d\d\d*?)0+$/, "$1");
+  }
   function dec(s) { var p = String(s).split("."), f = p[1] || ""; return q(BigInt(p[0] + f), 10n ** BigInt(f.length)); }
 
   /* ---- reading what was typed ----
@@ -120,8 +125,10 @@
 
   /* The figures a "checked" mark vouches for. Change any of them and the mark no longer counts. */
   function sig(st, c) {
+    // GST typed from a bank's advice belongs to that payment's amount, so a new amount must be checked again.
     return JSON.stringify([st.market, st.cur, c.inter, c.feePct, c.feeFixed, c.fxMode, c.markup, c.rate, c.localFee,
-      c.gstConv, c.gstConvAmt, c.gstFees, c.domLeg, c.domFee, c.firc].map(function (x) { return String(x).trim(); }));
+      c.gstConv, c.gstConvAmt, c.gstFees, c.domLeg, c.domFee, c.firc].concat(c.gstConv === "typed" ? [st.amount] : [])
+      .map(function (x) { return String(x).trim(); }));
   }
   function isChecked(st, c) { return !!c.checkedOn && c.checkSig === sig(st, c); }
 
@@ -301,7 +308,7 @@
   }
 
   return {
-    q: q, add: add, sub: sub, mul: mul, div: div, cmp: cmp, round: round, fix: fix, parse: parse, read: read, norm: norm,
+    q: q, add: add, sub: sub, mul: mul, div: div, cmp: cmp, round: round, fix: fix, rateText: rateText, parse: parse, read: read, norm: norm,
     KINDS: KINDS, FIRC: FIRC, emptyState: emptyState, blankChannel: blankChannel, starterChannels: starterChannels, cleanState: cleanState,
     sig: sig, isChecked: isChecked, slabValue: slabValue, model: model, instructions: instructions, checkBic: checkBic, fmtFcy: fmtFcy, rules: R
   };

@@ -196,7 +196,7 @@
     if (IN) {
       kids.push(h("div", { className: "row2" },
         field("GST on currency conversion", "", choose(c, "gstConv", [["", "— choose —"], ["none", "None charged"], ["slab", "Rule 32(2)(b) slabs, worked out here"], ["typed", "The amount on my bank's advice"]], { rerender: true, after: uncheck })),
-        c.gstConv === "typed" ? field("GST on conversion, " + c0, "as on the advice", t("gstConvAmt", { placeholder: c0 })) :
+        c.gstConv === "typed" ? field("GST on conversion, " + c0, "as on the advice for this same amount", t("gstConvAmt", { placeholder: c0 })) :
           field("GST on this channel's fees", "", choose(c, "gstFees", [["", "— choose —"], ["no", "No"], ["yes", "Yes, at the GST rate"]], { after: uncheck }))));
       if (c.gstConv === "typed") kids.push(h("div", { className: "row2" }, field("GST on this channel's fees", "", choose(c, "gstFees", [["", "— choose —"], ["no", "No"], ["yes", "Yes, at the GST rate"]], { after: uncheck }))));
       kids.push(field("FIRC / FIRA for a GST export refund", "what this provider does, as far as you know", choose(c, "firc", Object.keys(M.FIRC).map(function (k) { return [k, M.FIRC[k]]; }), { after: uncheck })));
@@ -247,7 +247,7 @@
   function resultCard(r, m) {
     var x = r.lines, IN = st.market === "IN", PH = st.market === "PH", best = r.rank === 1;
     var rows = [["Client sends", fcy(x.sent)], ["Taken by intermediary banks", "− " + fcy(x.inter)], ["Arrives", fcy(x.reach)],
-      ["Provider fee", "− " + fcy(x.fee)], ["Left to convert", fcy(x.net)], ["Rate used (1 " + st.cur + ")", rate(r.rate) + " " + L().code + ", " + M.fix(r.markup, 3) + "% below mid"],
+      ["Provider fee", "− " + fcy(x.fee)], ["Left to convert", fcy(x.net)], ["Rate used (1 " + st.cur + ")", M.rateText(r.rate) + " " + L().code + ", " + M.fix(r.markup, 3) + "% below mid"],
       ["Converted amount", money(x.converted)]];
     if (IN) rows.push([x.gstConvValue ? "GST on conversion (" + String(st.gstRate).trim() + "% of the rule 32(2)(b) value " + money(x.gstConvValue) + ")" : "GST on conversion", "− " + money(x.gstConv)]);
     rows.push(["Fee in " + L().code, "− " + money(x.localFee)]);

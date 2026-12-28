@@ -225,3 +225,24 @@ test("instructions warn when OUR/SHA disagrees with the intermediary deduction u
   st.channels[0].inter = "20";
   assert.deepEqual(M.instructions(st, TODAY).warnings, []);
 });
+
+test("review: the rate shown is the rate used, so the converted line multiplies out by hand", () => {
+  // USD 10,000 at mid 85.50, 0.75% markup: rate 84.85875; 9,980 x 84.85875 = 846,890.325 -> 846,890.33 (a half-paisa tie).
+  const m = M.model(example((s) => { s.amount = "10,000"; s.mid = "85.50"; Object.assign(s.channels[0], { inter: "20", markup: "0.75", localFee: "0", gstFees: "no" }); }), TODAY);
+  const w = byName(m, "SWIFT bank wire");
+  assert.equal(M.rateText(w.rate), "84.85875");                // was shown as 84.8588, which gives 846,890.82
+  assert.equal(loc(w.lines.converted), "846890.33");
+  assert.equal(loc(w.lines.gstConv), "852.20");                // 18% of 1,000 + 0.5% x 7,46,890.33
+  assert.equal(loc(w.landed), "846038.13");
+  assert.equal(M.rateText(M.q(855, 10)), "85.50");
+  assert.equal(M.rateText(M.q(1, 3)), "≈0.33333333");          // more than 8 decimals is marked, never shown as exact
+});
+
+test("review: GST typed from a bank advice loses its checked mark when the payment amount changes", () => {
+  const st = example((s) => { Object.assign(s.channels[0], { gstConv: "typed", gstConvAmt: "239.58" }); s.channels[0].checkSig = M.sig(s, s.channels[0]); });
+  assert.equal(M.isChecked(st, st.channels[0]), true);
+  st.amount = "12,000";
+  assert.equal(M.isChecked(st, st.channels[0]), false);
+  assert.ok(M.model(st, TODAY).draft.some((d) => /SWIFT bank wire are not marked as checked/.test(d)));
+  assert.equal(M.isChecked(st, st.channels[1]), true);         // a channel without typed GST keeps its mark
+});
